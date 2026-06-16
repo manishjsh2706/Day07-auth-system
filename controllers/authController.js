@@ -3,7 +3,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
 
-exports.register = async (req, res) => {
+const register = async (req, res) => {
  try {
    const { name, email, password } = req.body;
 
@@ -35,7 +35,7 @@ exports.register = async (req, res) => {
  }
 };
 
-exports.login = async (req, res) => {
+const login = async (req, res) => {
 
  try {
 
@@ -83,4 +83,28 @@ exports.login = async (req, res) => {
 
  }
 };
+
+
+// Profile
+const profile = async (req, res) => {
+ const user = await User.findById(req.user.userId).select("-password");
+ res.json(user);
+};
+
+
+// Admin: Get all users
+const getAllUsers = async (req, res) => {
+ const users = await User.find().select("-password");
+ res.json(users);
+};
+
+
+// ✅ EXPORT EVERYTHING PROPERLY
+module.exports = {
+ register,
+ login,
+ profile,
+ getAllUsers
+};
+
 
